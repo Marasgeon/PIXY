@@ -79,6 +79,8 @@ firmware/            the sketch that produced every log in this repository
   FuzzyController.h    the first Sugeno design, the one used by the earlier work
   FuzzyControllerV2.h  the second design
   FuzzyControllerV3.h  the third design, used in the paper
+  FuzzyLoop.h          the Mamdani design that preceded the first one, kept
+                       for the record and not part of the build
   TrackingHarness.h    the protocol runner and the metric definitions
 tools/               the analysis and figure scripts, all host side
   protocol_runs/       the shell drivers that ran each bench session
@@ -232,23 +234,6 @@ any run is accepted.
 
 ---
 
-## A note on the comments
-
-The code in this repository has been stripped of comments and docstrings. The
-behaviour is unchanged, and that was verified rather than assumed:
-
-- The five firmware files compile to a **byte-identical** `.hex` image, with
-  the same flash and RAM figures quoted in the paper.
-- The seventeen Python files are identical to their originals at the level of
-  the abstract syntax tree, with the module docstring retained only where the
-  program prints it.
-- The eleven analysis scripts that run without hardware produce output
-  byte-identical to the originals.
-- The four figures render identically to the originals.
-
-The explanation of the method that the comments carried is in this README and
-in `SESSION7_8_9_REPORT.md`.
-
 ## Log format
 
 Each log begins with a header block of the boot diagnostics and then one CSV
@@ -287,7 +272,9 @@ Charmed Labs and installed the usual way.
 `firmware/FuzzyController.h`, the first Sugeno design, is the authors' own
 file and is covered by the licence above. It carries, in the checkout the
 paper was measured on, a header copied from the Pixy2 library's other files
-and naming Charmed Labs. That header was removed with the rest of the
-comments, because the file is not theirs and the attribution is wrong. The
-removal changed nothing: the file is token for token identical to the
-original, whose MD5 was `027f136f215cd0f16c3c505f0d98d3eb`.
+and naming Charmed Labs. That header was removed, because the file is not
+theirs and the attribution is wrong. The removal changed nothing: the file is
+token for token identical to the original, whose MD5 was
+`027f136f215cd0f16c3c505f0d98d3eb`. The same is true of
+`firmware/FuzzyLoop.h`, the Mamdani design that preceded it, which is the
+authors' own work as well.
