@@ -1,72 +1,11 @@
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #include <Pixy2.h>
 #include <PIDLoop.h>
 #include "FuzzyController.h"
 #include "FuzzyControllerV2.h"
 #include "FuzzyControllerV3.h"
 #include "TrackingHarness.h"
-
 
 #define TARGET_SIGMAP   CCC_SIG3   
 #define MAX_BLOCKS      1          
@@ -79,14 +18,6 @@
 #define RAMP_BOUND      85.0f      
 #define RAMP_WARM       15         
 #define STEP_BIAS_MAX   100        
-
-
-
-
-
-
-
-
 
 class TunablePid
 {
@@ -178,7 +109,6 @@ private:
   int32_t m_acc;
 };
 
-
 struct ICtrl
 {
   virtual void    reset()           = 0;
@@ -242,7 +172,6 @@ struct Flc3Ctrl : ICtrl
   void    setDa(float da)       { loop.setDa(da); }
 };
 
-
 Pixy2 pixy;
 
 PidCtrl  panPid (PAN_PGAIN,  PAN_PGAIN);
@@ -269,15 +198,10 @@ int32_t bias     = 0;
 int32_t stepPx   = 20;       
 int8_t  biasAxis = 1;        
 
-
 int32_t tunePidP = TILT_PGAIN;
 int32_t tunePidD = TILT_PGAIN;
 
-
-
 int32_t tunePidI = 64;
-
-
 
 float tuneK1 = 0.488f;
 float tuneD  = 0.488f;
@@ -285,17 +209,9 @@ float tuneK2 = 1.0f;
 float tuneKi = 0.0f;      
 float tuneDa = 1.0f;      
 
-
-
-
-
-
-
-
 float tuneDMax = 20.0f;
 float eMaxPan  = 158.0f;  
 float eMaxTilt = 104.0f;
-
 
 float    rampRate   = 20.0f;   
 bool     rampOn     = false;
@@ -317,14 +233,10 @@ uint32_t lastLoopUs = 0;
 uint32_t lastFpsMs  = 0;
 int32_t  pixyFps    = 0;
 
-
 uint32_t blockErrs  = 0;
 uint32_t lastErrMs  = 0;
 uint32_t lastSeenMs = 0;
 uint32_t lastWarnMs = 0;
-
-
-
 
 #define LOST_PARK_FRAMES 30   
 uint32_t lostFrames  = 0;
@@ -333,7 +245,6 @@ uint8_t  lostRunMax  = 0;
 bool     parked      = false;
 int32_t  holdPanCmd  = PIXY_RCS_CENTER_POS;
 int32_t  holdTiltCmd = PIXY_RCS_CENTER_POS;
-
 
 #ifdef __AVR__
 extern uint8_t __heap_start;
@@ -349,10 +260,6 @@ static int freeMemory() { return -1; }
 
 static const char *axisName() { return biasAxis ? "tilt" : "pan"; }
 
-
-
-
-
 static int32_t probeDelta(ICtrl *c, int32_t e)
 {
   
@@ -364,8 +271,6 @@ static int32_t probeDelta(ICtrl *c, int32_t e)
   c->update(e);
   return c->cmd() - before;
 }
-
-
 
 static void pidCloneCheck()
 {
@@ -583,7 +488,6 @@ void printSummary()
   Serial.println(freeMemory());
 }
 
-
 void resetMetrics()
 {
   hPan.reset();
@@ -646,7 +550,6 @@ void setMode(uint8_t m)
   Serial.println(modeName);
 }
 
-
 void applyTuning()
 {
   int32_t panP = (int32_t)(tunePidP * PAN_RATIO + 0.5f);
@@ -707,9 +610,6 @@ void applyTuning()
   Serial.print(F("  shape x"));
   Serial.println(tuneK2, 2);
 }
-
-
-
 
 void cyclePidP()
 {
@@ -825,8 +725,6 @@ void cycleDa()
   applyTuning();
 }
 
-
-
 void cycleDMax()
 {
   static uint8_t i = 0;
@@ -900,7 +798,6 @@ void cycleRampRate()
   Serial.println(F(" px/s"));
 }
 
-
 void toggleAxis()
 {
   if (rampOn)
@@ -940,7 +837,6 @@ void stepBy(int8_t dir)
   Serial.print(bias);
   Serial.println(F(" px"));
 }
-
 
 void stopRamp(bool toZero)
 {
@@ -993,8 +889,6 @@ void toggleRamp()
   Serial.println(rampRate, 1);
 }
 
-
-
 void updateRamp()
 {
   if (!rampOn) return;
@@ -1037,7 +931,6 @@ void updateRamp()
     hTilt.markMoveStart();
   }
 }
-
 
 void handleSerial()
 {
@@ -1113,7 +1006,6 @@ void handleSerial()
   }
 }
 
-
 static void printBlock(int i)
 {
   Block &b = pixy.ccc.blocks[i];
@@ -1185,7 +1077,6 @@ static void debugCamera()
 
   havePrev = false;   
 }
-
 
 void setup()
 {

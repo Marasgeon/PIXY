@@ -1,80 +1,5 @@
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #ifndef FUZZYCONTROLLER_V3_H
 #define FUZZYCONTROLLER_V3_H
 
@@ -101,21 +26,6 @@
 #ifndef FLC3_I_GATE_DE
 #define FLC3_I_GATE_DE (4.0f)  
 #endif
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 class FuzzyControllerV3
 {

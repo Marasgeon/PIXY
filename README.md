@@ -33,9 +33,9 @@ rule and every comparison repeated in both controller orders:
   loop rests rather than how it rejects the step.
 - The velocity advantage reported for the Sugeno controller in earlier work is
   **integral action**, and the PID reproduces it with the same integral gain.
-- The Sugeno controller shipped with the Pixy 2 library is **not viable** on
-  this plant: it produces no output below 14 px, cannot hold a 20 px step and
-  overshoots by about 30 px when it does move at 60 px.
+- The first Sugeno design, the one used by the earlier version of the work,
+  is **not viable** on this plant: it produces no output below 14 px, cannot hold
+  a 20 px step and overshoots by about 30 px when it does move at 60 px.
 - The advantage claimed by an earlier version of the work is **withdrawn** as a
   claim about the control law. It is reproduced inside one session when the
   published pair of gains is used, so the earlier measurement was sound, but it
@@ -76,7 +76,7 @@ returns to its starting state without a bias jump.
 ```
 firmware/            the sketch that produced every log in this repository
   PIDvsFUZZY_v6.ino    the bench sketch, six controller modes
-  FuzzyController.h    the Sugeno controller shipped with the Pixy 2 library
+  FuzzyController.h    the first Sugeno design, the one used by the earlier work
   FuzzyControllerV2.h  the second design
   FuzzyControllerV3.h  the third design, used in the paper
   TrackingHarness.h    the protocol runner and the metric definitions
@@ -91,14 +91,14 @@ SESSION7_8_9_REPORT.md   the measured record, the source of every table
 | Mode | Controller |
 |---|---|
 | 1 | PID, re-implemented as `TunablePid` so the gains can be changed at run time, and checked bit-for-bit against the library `PIDLoop` at every boot |
-| 2 | the Sugeno controller shipped with the Pixy 2 library |
+| 2 | the first Sugeno design |
 | 3 | the second design, uniform-`k1` Sugeno |
 | 4 | the third design, with a fractional command accumulator, a gated integral and an optional rate filter |
 | 5 | the PID with a gated integral |
 | 6 | the PID with a fractional command carry |
 
 The configurations measured in the paper are the PID, the PID with the
-integral, the PID with the carry, the shipped controller, and the third design
+integral, the PID with the carry, the first design, and the third design
 at two integral settings. Mode 3 is defined for continuity with the earlier
 work but is not measured here, so the effect of the carry on the fuzzy side is
 not quantified.
@@ -195,7 +195,7 @@ python3 bench_quality.py ../logs/*.log
 | `ladder_selection_rule.py`, `ladder_table_rows.py` | the tuning ladders and the rule that selects the gains |
 | `compute_cost.py` | the measured controller update time out of the logs |
 | `flc_shape_factor.py` | the shape factor `S(e, de)` of the third design, evaluated in closed form from the implementation |
-| `shipped_flc_characteristics.py` | the dead-band audit of the shipped controller, rule by rule |
+| `shipped_flc_characteristics.py` | the dead-band audit of the first design, rule by rule |
 | `bench_analyze3.py` | the log parser and the metric definitions used by all of the above |
 | `bench_quality.py` | the classification of a log by the quality of its own instrumented rows |
 | `make_figs_v2.py`, `make_s_map.py`, `make_surface_v2.py` | the figures, written to a `figures` directory next to the scripts |
@@ -246,12 +246,6 @@ behaviour is unchanged, and that was verified rather than assumed:
   byte-identical to the originals.
 - The four figures render identically to the originals.
 
-The one exception is the licence notice at the top of
-`firmware/FuzzyController.h`, which was put back after the comments were
-stripped because the licence it comes from requires the notice to be kept
-intact. It is a legal notice, not commentary, and it does not affect the
-compiled image.
-
 The explanation of the method that the comments carried is in this README and
 in `SESSION7_8_9_REPORT.md`.
 
@@ -280,17 +274,20 @@ t_ms,mode,n,pan_e,pan_ectl,pan_de,tilt_e,tilt_ectl,tilt_de,pan_cmd,tilt_cmd,pan_
 
 ## Licence
 
-The work in this repository that is the authors' own, that is the sketch
-`PIDvsFUZZY_v6.ino`, the controller designs `FuzzyControllerV2.h` and
-`FuzzyControllerV3.h`, the harness `TrackingHarness.h`, the analysis and
-figure scripts, the session drivers and the documentation, is licensed under
-the **GNU General Public License version 3**. The full text is in `LICENSE`.
+This repository is licensed under the **GNU General Public License version
+3**. The full text is in `LICENSE`.
 
-One file is not the authors' own. `firmware/FuzzyController.h` is a copy of a
-file from the Pixy2 Arduino library, distributed by Charmed Labs under the
-**GNU General Public License version 2**, and it is included here so that the
-audit of the shipped controller can be checked against the source rather than
-taken on trust. It is not relicensed. Its licence notice is kept intact at the
-top of the file, as that licence requires, which is the one comment in this
-repository that was deliberately put back after the comments were stripped. See
-`NOTICE` for the full position.
+Everything in it is the authors' own work, with one dependency that is not
+included here. The sketch is built against the Pixy2 Arduino library published
+by Charmed Labs, which provides the camera interface and the library's own
+PID loop. That library is distributed under the GNU General Public License
+version 2 and is not vendored in this repository, so it is obtained from
+Charmed Labs and installed the usual way.
+
+`firmware/FuzzyController.h`, the first Sugeno design, is the authors' own
+file and is covered by the licence above. It carries, in the checkout the
+paper was measured on, a header copied from the Pixy2 library's other files
+and naming Charmed Labs. That header was removed with the rest of the
+comments, because the file is not theirs and the attribution is wrong. The
+removal changed nothing: the file is token for token identical to the
+original, whose MD5 was `027f136f215cd0f16c3c505f0d98d3eb`.

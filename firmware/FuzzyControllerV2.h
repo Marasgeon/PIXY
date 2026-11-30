@@ -1,74 +1,9 @@
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 #ifndef FUZZYCONTROLLER_V2_H
 #define FUZZYCONTROLLER_V2_H
 
 #include <TPixy2.h>
-
-
-
-
-
 
 #ifndef FLC2_K1
 #define FLC2_K1 (0.488f)       
