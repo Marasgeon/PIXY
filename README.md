@@ -2,8 +2,7 @@
 
 Firmware, bench logs and analysis scripts for the paper
 
-> **Output Quantisation and Integral Action, Not the Control Law, Explain the
-> Apparent Separation between PID and Sugeno Control on a Pixy 2 Pan-Tilt Tracker**
+> **PID and Sugeno Fuzzy Control on a Pixy 2 Pan-Tilt Tracker**
 >
 > G. S. Maraslidis, F. N. Koumboulis, M. G. Tsipouras, G. F. Fragulis
 > *Applied Sciences* (MDPI)
