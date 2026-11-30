@@ -1,0 +1,42 @@
+# NOTICE
+
+## Third-party components
+
+### firmware/FuzzyController.h
+
+This file is a copy of a file from the Pixy2 Arduino library, distributed by
+Charmed Labs. It is included so that the audit of the shipped Sugeno
+controller, described in Section 2.3 of the paper, can be checked against the
+source rather than taken on trust.
+
+The upstream file carries the following notice, which is reproduced verbatim at
+the top of the copy in this repository:
+
+> This file is part of Pixy CMUcam5 or "Pixy" for short
+>
+> All Pixy source code is provided under the terms of the
+> GNU General Public License v2 (http://www.gnu.org/licenses/gpl-2.0.html).
+> Those wishing to use Pixy source code, software and/or
+> technologies under different licensing terms should contact us at
+> cmucam@cs.cmu.edu. Such licensing terms are available for
+> all portions of the Pixy codebase presented here.
+
+This file therefore remains under the **GNU General Public License version 2**
+and is **not** relicensed under the GPL version 3 that covers the rest of this
+repository. The only change made to it is the removal of its explanatory
+comments; the licence notice itself was kept intact, as the licence requires.
+That change was verified not to alter the file in any way that matters: it is
+token for token identical to the upstream file, whose MD5 is
+`027f136f215cd0f16c3c505f0d98d3eb` in the checkout the paper was measured on.
+
+Note that the Pixy2 Arduino library that the sketch is built against, which
+provides `TPixy2.h`, `PIDLoop.h` and the rest of the camera interface, is
+distributed by Charmed Labs under the GNU General Public License version 2 as
+well. The firmware in this repository is built against that library and links
+to it, so the terms of that licence apply to the combined work.
+
+## Trademarks
+
+Pixy, Pixy2, CMUcam5 and Pixy2 Pan-Tilt are trademarks of Charmed Labs. The
+use of them here is descriptive, and does not imply any endorsement or
+affiliation.

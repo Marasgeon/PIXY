@@ -246,6 +246,12 @@ behaviour is unchanged, and that was verified rather than assumed:
   byte-identical to the originals.
 - The four figures render identically to the originals.
 
+The one exception is the licence notice at the top of
+`firmware/FuzzyController.h`, which was put back after the comments were
+stripped because the licence it comes from requires the notice to be kept
+intact. It is a legal notice, not commentary, and it does not affect the
+compiled image.
+
 The explanation of the method that the comments carried is in this README and
 in `SESSION7_8_9_REPORT.md`.
 
@@ -274,10 +280,17 @@ t_ms,mode,n,pan_e,pan_ectl,pan_de,tilt_e,tilt_ectl,tilt_de,pan_cmd,tilt_cmd,pan_
 
 ## Licence
 
-No licence has been applied to this repository, so the default copyright of the
-authors applies to it. The code in `firmware/` that originated in the Pixy 2
-Arduino library, that is `FuzzyController.h`, is covered by the licence of
-that library rather than by the one above. The copy in this repository has
-its comments removed, which was verified not to change it: it is token for
-token identical to the library file, whose MD5 is
-`027f136f215cd0f16c3c505f0d98d3eb` in the checkout the paper was measured on.
+The work in this repository that is the authors' own, that is the sketch
+`PIDvsFUZZY_v6.ino`, the controller designs `FuzzyControllerV2.h` and
+`FuzzyControllerV3.h`, the harness `TrackingHarness.h`, the analysis and
+figure scripts, the session drivers and the documentation, is licensed under
+the **GNU General Public License version 3**. The full text is in `LICENSE`.
+
+One file is not the authors' own. `firmware/FuzzyController.h` is a copy of a
+file from the Pixy2 Arduino library, distributed by Charmed Labs under the
+**GNU General Public License version 2**, and it is included here so that the
+audit of the shipped controller can be checked against the source rather than
+taken on trust. It is not relicensed. Its licence notice is kept intact at the
+top of the file, as that licence requires, which is the one comment in this
+repository that was deliberately put back after the comments were stripped. See
+`NOTICE` for the full position.
