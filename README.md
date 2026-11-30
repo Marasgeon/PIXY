@@ -259,22 +259,9 @@ t_ms,mode,n,pan_e,pan_ectl,pan_de,tilt_e,tilt_ectl,tilt_de,pan_cmd,tilt_cmd,pan_
 
 ## Licence
 
-This repository is licensed under the **GNU General Public License version
-3**. The full text is in `LICENSE`.
+This repository is licensed under the GNU General Public License version 3. The
+full text is in `LICENSE`.
 
-Everything in it is the authors' own work, with one dependency that is not
-included here. The sketch is built against the Pixy2 Arduino library published
-by Charmed Labs, which provides the camera interface and the library's own
-PID loop. That library is distributed under the GNU General Public License
-version 2 and is not vendored in this repository, so it is obtained from
-Charmed Labs and installed the usual way.
-
-`firmware/FuzzyController.h`, the first Sugeno design, is the authors' own
-file and is covered by the licence above. It carries, in the checkout the
-paper was measured on, a header copied from the Pixy2 library's other files
-and naming Charmed Labs. That header was removed, because the file is not
-theirs and the attribution is wrong. The removal changed nothing: the file is
-token for token identical to the original, whose MD5 was
-`027f136f215cd0f16c3c505f0d98d3eb`. The same is true of
-`firmware/FuzzyLoop.h`, the Mamdani design that preceded it, which is the
-authors' own work as well.
+Everything in it is the authors' own work. The sketch is built against the
+Pixy2 Arduino library from Charmed Labs, which is distributed under the GNU
+General Public License version 2 and is not included here.
