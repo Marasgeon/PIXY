@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+figures/
+*.elf
+*.hex
+*.eep
