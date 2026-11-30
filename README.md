@@ -200,9 +200,11 @@ python3 bench_quality.py ../logs/*.log
 | `bench_analyze3.py` | the log parser and the metric definitions used by all of the above |
 | `bench_quality.py` | the classification of a log by the quality of its own instrumented rows |
 | `make_figs_v2.py`, `make_s_map.py`, `make_surface_v2.py` | the figures, written to a `figures` directory next to the scripts |
+| `render_pantilt_cad.py` | Figure 1, the Pixy 2 Pan-Tilt Bracket, rendered from the OpenSCAD source that Charmed Labs publish with the Pixy 2 source. The script fetches those two files rather than vendoring them, because they are under the GNU General Public License version 2 and cannot be relicensed under the version 3 that covers this repository. OpenSCAD is needed to run it |
 
 Only the Python standard library is needed for the analysis. The figure
-scripts need `numpy` and `matplotlib`.
+scripts need `numpy` and `matplotlib`, and `render_pantilt_cad.py` also needs
+`scipy` and OpenSCAD.
 
 ## Reproducing the bench sessions
 
